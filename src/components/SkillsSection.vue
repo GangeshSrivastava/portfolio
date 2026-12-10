@@ -1,6 +1,6 @@
 <script setup>
 import { Icon } from '@iconify/vue'
-import { skillCategories, techIcons } from '@/data/portfolio'
+import { aiDevelopmentTools, skillCategories, techIcons } from '@/data/portfolio'
 import { useReveal } from '@/composables/useReveal'
 import SkillBar from '@/components/SkillBar.vue'
 
@@ -41,6 +41,22 @@ const { el, visible } = useReveal()
               v-bind="skill"
             />
           </div>
+        </div>
+      </div>
+
+      <div class="skills__tools reveal" :style="{ '--delay': '0.5s' }">
+        <div class="skills__tools-heading">
+          <Icon icon="mdi:creation-outline" />
+          <h3>AI-assisted development</h3>
+        </div>
+        <div class="skills__tools-list">
+          <article v-for="tool in aiDevelopmentTools" :key="tool.name" class="skills__tool">
+            <Icon :icon="tool.icon" class="skills__tool-icon" />
+            <span>
+              <strong>{{ tool.name }}</strong>
+              <small>{{ tool.description }}</small>
+            </span>
+          </article>
         </div>
       </div>
     </div>
@@ -113,6 +129,50 @@ const { el, visible } = useReveal()
   display: grid;
   gap: 0.75rem;
 }
+
+.skills__tools {
+  margin-top: 2rem;
+  padding: 1.25rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 1rem;
+  background: var(--glass-bg);
+}
+
+.skills__tools-heading {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--accent-light);
+  font-size: .95rem;
+  margin-bottom: 1rem;
+}
+
+.skills__tools-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+
+.skills__tool {
+  display: flex;
+  align-items: center;
+  gap: .7rem;
+  min-width: 190px;
+  padding: .75rem .9rem;
+  border: 1px solid var(--accent-border);
+  border-radius: .75rem;
+  background: var(--accent-soft);
+}
+
+.skills__tool-icon {
+  flex: 0 0 auto;
+  font-size: 1.5rem;
+  color: var(--accent-light);
+}
+
+.skills__tool span { display: grid; gap: .05rem; }
+.skills__tool strong { font-size: .9rem; color: var(--text-primary); }
+.skills__tool small { color: var(--text-muted); font-size: .75rem; }
 
 @keyframes marquee {
   from { transform: translateX(0); }

@@ -49,6 +49,10 @@ onUnmounted(() => clearInterval(intervalId))
           <Icon icon="mdi:briefcase-outline" />
           View work
         </a>
+        <a href="/Gangesh-Srivastava-Resume.pdf" class="btn btn--ghost" download>
+          <Icon icon="mdi:download-outline" />
+          Download résumé
+        </a>
       </div>
 
       <div class="hero__social reveal" :style="{ '--delay': '0.55s' }">

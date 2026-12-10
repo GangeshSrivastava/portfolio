@@ -18,7 +18,7 @@ export const socialLinks = [
 
 export const impactStats = [
   { target: 8, suffix: '', label: 'Years of engineering experience', icon: 'mdi:calendar-clock' },
-  { target: 20, suffix: '+', label: 'Projects delivered', icon: 'mdi:rocket-launch-outline' },
+  { target: 8, suffix: '', label: 'Projects delivered', icon: 'mdi:rocket-launch-outline' },
   { target: 10, suffix: 'M+', label: 'Requests supported', icon: 'mdi:server-network' },
   { target: 99.9, suffix: '%', label: 'Availability target', icon: 'mdi:shield-check-outline' },
 ]
@@ -65,9 +65,22 @@ export const techIcons = [
   'simple-icons:linux',
 ]
 
+export const aiDevelopmentTools = [
+  { name: 'Cursor', icon: 'simple-icons:cursor', description: 'AI-assisted development' },
+  { name: 'Codex', icon: 'simple-icons:openai', description: 'AI-assisted engineering' },
+]
+
 export const projects = [
   {
     featured: true,
+    meta: 'Survey quality SaaS',
+    title: 'SurveyIQ',
+    icon: 'mdi:chart-timeline-variant-shimmer',
+    text: 'A real-time SaaS survey quality platform that validates open-ended responses and respondent behaviour during live interviews. Built with a Go rule engine and Gemini-powered LLM evaluation to identify low-effort, irrelevant, and inconsistent answers before they enter the final dataset.',
+    tags: ['Go', 'LLM Integration', 'Gemini', 'AWS'],
+    url: 'https://surveyiq.study',
+  },
+  {
     meta: 'Real estate platform',
     title: 'Property Finder',
     icon: 'mdi:home-city-outline',
@@ -153,6 +166,16 @@ export const heroRoles = [
 
 export const experience = [
   {
+    role: 'Director & Lead Engineer',
+    company: 'Goqua Infotech',
+    period: 'Jul 2026 – Present',
+    type: 'Remote',
+    icon: 'mdi:chart-timeline-variant-shimmer',
+    description: 'Architected and developed SurveyIQ, a real-time SaaS survey quality platform to validate survey responses and respondent behaviour during live interviews. Built LLM-assisted evaluation with Gemini alongside deterministic Go rules for reliable response-quality scoring.',
+    projects: ['SurveyIQ'],
+    tags: ['Go', 'LLM Integration', 'Gemini API', 'AWS'],
+  },
+  {
     role: 'Senior Go Engineer',
     company: 'TTF Technology',
     period: 'Aug 2025 – Jul 2026',
@@ -165,7 +188,7 @@ export const experience = [
   {
     role: 'Senior Go Engineer',
     company: 'CIPL',
-    period: 'Jul 2024 – May 2026',
+    period: 'Jul 2024 – May 2025',
     type: 'Full-time',
     icon: 'mdi:cloud-lock-outline',
     description: 'Senior Go engineer on GovDrive, a secure government personal-data platform for object storage, sharing, and synchronization.',

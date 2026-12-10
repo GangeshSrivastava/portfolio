@@ -32,6 +32,9 @@ const rest = computed(() => projects.filter((p) => !p.featured))
         <div v-if="featured.tags" class="work__tags">
           <span v-for="tag in featured.tags" :key="tag">{{ tag }}</span>
         </div>
+        <a v-if="featured.url" :href="featured.url" class="work__link" target="_blank" rel="noreferrer">
+          Visit product <Icon icon="mdi:arrow-top-right" />
+        </a>
       </article>
 
       <div class="work__grid">
@@ -147,6 +150,19 @@ const rest = computed(() => projects.filter((p) => !p.featured))
   color: var(--accent-light);
   border: 1px solid var(--accent-border);
 }
+
+.work__link {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  width: fit-content;
+  margin-top: 1rem;
+  color: var(--accent-light);
+  font-size: .85rem;
+  font-weight: 600;
+}
+
+.work__link:hover { color: var(--accent-cyan); }
 
 .reveal {
   opacity: 0;
