@@ -7,6 +7,7 @@ import { useReveal } from '@/composables/useReveal'
 const { el, visible } = useReveal(0.1)
 const roleIndex = ref(0)
 const imageError = ref(false)
+const resumeUrl = `${import.meta.env.BASE_URL}Gangesh-Srivastava-Resume.pdf`
 let intervalId
 
 onMounted(() => {
@@ -49,7 +50,7 @@ onUnmounted(() => clearInterval(intervalId))
           <Icon icon="mdi:briefcase-outline" />
           View work
         </a>
-        <a href="/Gangesh-Srivastava-Resume.pdf" class="btn btn--ghost" download>
+        <a :href="resumeUrl" class="btn btn--ghost" download="Gangesh-Srivastava-Resume.pdf">
           <Icon icon="mdi:download-outline" />
           Download résumé
         </a>

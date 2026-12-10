@@ -136,11 +136,13 @@ const { el, visible } = useReveal()
   border: 1px solid var(--glass-border);
   border-radius: 1rem;
   background: var(--glass-bg);
+  text-align: center;
 }
 
 .skills__tools-heading {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: .45rem;
   color: var(--accent-light);
   font-size: .95rem;
@@ -150,6 +152,7 @@ const { el, visible } = useReveal()
 .skills__tools-list {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: .75rem;
 }
 

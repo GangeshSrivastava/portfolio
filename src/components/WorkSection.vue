@@ -1,13 +1,10 @@
 <script setup>
-import { computed } from 'vue'
 import { Icon } from '@iconify/vue'
 import { projects } from '@/data/portfolio'
 import { useReveal } from '@/composables/useReveal'
 
 const { el, visible } = useReveal()
 
-const featured = computed(() => projects.find((p) => p.featured))
-const rest = computed(() => projects.filter((p) => !p.featured))
 </script>
 
 <template>
@@ -18,31 +15,13 @@ const rest = computed(() => projects.filter((p) => !p.featured))
         <h2 class="section-heading section-heading--center">Products I've helped bring to life</h2>
       </div>
 
-      <article
-        v-if="featured"
-        class="work__card work__card--featured reveal"
-        :style="{ '--delay': '0.15s' }"
-      >
-        <div class="work__card-top">
-          <Icon :icon="featured.icon" class="work__icon" />
-          <span class="work__meta">{{ featured.meta }}</span>
-        </div>
-        <h3 class="work__title">{{ featured.title }}</h3>
-        <p class="work__text">{{ featured.text }}</p>
-        <div v-if="featured.tags" class="work__tags">
-          <span v-for="tag in featured.tags" :key="tag">{{ tag }}</span>
-        </div>
-        <a v-if="featured.url" :href="featured.url" class="work__link" target="_blank" rel="noreferrer">
-          Visit product <Icon icon="mdi:arrow-top-right" />
-        </a>
-      </article>
-
       <div class="work__grid">
         <article
-          v-for="(project, i) in rest"
+          v-for="(project, i) in projects"
           :key="project.title"
           class="work__card reveal"
-          :style="{ '--delay': `${0.2 + i * 0.06}s` }"
+          :class="{ 'work__card--featured': project.featured }"
+          :style="{ '--delay': `${0.15 + i * 0.06}s` }"
         >
           <div class="work__card-top">
             <Icon :icon="project.icon" class="work__icon" />
@@ -53,6 +32,9 @@ const rest = computed(() => projects.filter((p) => !p.featured))
           <div v-if="project.tags" class="work__tags">
             <span v-for="tag in project.tags" :key="tag">{{ tag }}</span>
           </div>
+          <a v-if="project.url" :href="project.url" class="work__link" target="_blank" rel="noreferrer">
+            Visit product <Icon icon="mdi:arrow-top-right" />
+          </a>
         </article>
       </div>
     </div>
@@ -91,7 +73,6 @@ const rest = computed(() => projects.filter((p) => !p.featured))
 .work__card--featured {
   background: var(--featured-bg);
   border-color: var(--accent-border);
-  margin-bottom: 1.25rem;
 }
 
 .work__grid {
@@ -183,7 +164,7 @@ const rest = computed(() => projects.filter((p) => !p.featured))
 
 @media (min-width: 1024px) {
   .work__grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 </style>
