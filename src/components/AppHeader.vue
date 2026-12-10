@@ -322,4 +322,26 @@ onUnmounted(() => {
     font-size: 1.15rem;
   }
 }
+
+/* Keep the expanded navigation distinct from page content on compact screens. */
+@media (max-width: 767px) {
+  .nav__menu {
+    inset: var(--header-height) 0 0;
+    width: 100%;
+    min-height: calc(100dvh - var(--header-height));
+    padding: 1.5rem 1rem 2rem;
+    background: var(--bg-primary);
+    border-left: 0;
+    box-shadow: none;
+  }
+
+  .nav__list {
+    gap: .35rem;
+  }
+
+  .nav__link {
+    padding: 1rem;
+    font-size: 1.05rem;
+  }
+}
 </style>

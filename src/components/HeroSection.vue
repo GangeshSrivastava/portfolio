@@ -291,4 +291,37 @@ onUnmounted(() => clearInterval(intervalId))
     height: 300px;
   }
 }
+
+@media (max-width: 420px) {
+  .hero {
+    gap: 2.25rem;
+    padding-top: calc(var(--header-height) + 1.25rem);
+  }
+
+  .hero__title {
+    font-size: clamp(2rem, 11vw, 2.5rem);
+  }
+
+  .hero__title-animated {
+    min-width: 0;
+  }
+
+  .hero__intro {
+    font-size: 1rem;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero__visual {
+    min-height: 270px;
+  }
+
+  .hero__avatar-ring {
+    width: 220px;
+    height: 220px;
+  }
+}
 </style>

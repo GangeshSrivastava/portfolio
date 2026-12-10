@@ -122,11 +122,14 @@ button {
 .app {
   position: relative;
   min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
 }
 
 .container {
   width: min(1120px, calc(100% - 2rem));
   margin-inline: auto;
+  min-width: 0;
 }
 
 .section {
